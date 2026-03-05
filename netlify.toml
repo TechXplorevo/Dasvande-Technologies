@@ -1,0 +1,32 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  environment = { NODE_VERSION = "18" }
+
+# SPA Routing - CRITICAL for React Router to work
+# This ensures all unknown routes are rewritten to index.html
+# so React Router can handle client-side routing
+
+# Exclude actual files and static assets from redirect
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/favicon.ico"
+  status = 200
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "/robots.txt"
+  status = 200
+
+# Exclude assets folder (CSS, JS, images)
+[[redirects]]
+  from = "/assets/*"
+  to = "/assets/:splat"
+  status = 200
+
+# Main SPA catch-all (must be last)
+# All routes that don't match actual files → /index.html (200 rewrite)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
